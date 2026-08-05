@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+
+/*
+ * Design System entry point (docs/04_DESIGN_SYSTEM.md).
+ * Tailwind utilities are generated directly from these tokens, so a utility
+ * class always resolves to a CSS Variable — never a hardcoded value.
+ * Theme switching (Phase 2) works by overriding these same variable names
+ * under `:root[data-theme="light"]` below; components never need to know
+ * which theme is active.
+ */
+@theme {
+  /* Color — Dark Theme (default) */
+  --color-background: #070b14;
+  --color-background-secondary: #0f172a;
+  --color-surface: #111827;
+  --color-elevated: #1e293b;
+
+  --color-primary: #38bdf8;
+  --color-secondary: #8b5cf6;
+  --color-highlight: #22d3ee;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-text: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-disabled: #64748b;
+
+  /* Fixed (never overridden per theme) — doc 04's "Primary Accent buttons
+     must always use dark text, never white" is a theme-independent rule, so
+     it can't use the flipping --color-text token. Reuses doc 04's own Light
+     Theme Primary Text hex verbatim rather than inventing a new color. */
+  --color-on-primary: #0f172a;
+
+  --color-border-soft: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --text-display: clamp(3rem, 6vw, 4rem);
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-hero: clamp(2.75rem, 5vw, 3.5rem);
+  --text-hero--line-height: 1.2;
+  --text-hero--letter-spacing: -0.01em;
+
+  --text-h1: clamp(2.25rem, 4vw, 3rem);
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.01em;
+
+  --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: clamp(1.5rem, 2vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-body-lg: 20px;
+  --text-body-lg--line-height: 1.6;
+
+  --text-body: 18px;
+  --text-body--line-height: 1.6;
+
+  --text-small: 16px;
+  --text-small--line-height: 1.6;
+
+  --text-caption: 14px;
+  --text-caption--line-height: 1.5;
+  --text-caption--letter-spacing: 0.01em;
+
+  /* Font weight, spacing and breakpoints intentionally not redefined here:
+     Tailwind's defaults (font-light..font-bold = 300..700, and the p-1/p-2/
+     p-3/p-4/p-6/p-8/p-12/p-16/p-24/p-32 scale = 4/8/12/16/24/32/48/64/96/128px)
+     already match docs/04_DESIGN_SYSTEM.md exactly. */
+
+  /* Radius */
+  --radius-small: 8px;
+  --radius-medium: 16px;
+  --radius-large: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-level-1: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-level-2: 0 12px 32px rgba(0, 0, 0, 0.18);
+  --shadow-level-3: 0 24px 64px rgba(0, 0, 0, 0.24);
+
+  /* Responsive breakpoints */
+  --breakpoint-mobile-sm: 360px;
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-laptop: 1024px;
+  --breakpoint-desktop: 1280px;
+}
+
+/* Color — Light Theme override (Decision 04). Only colors change; every
+   other token above stays identical between themes. `:root[data-theme]`
+   keeps specificity higher than the bare `:root` colors declared in @theme. */
+:root[data-theme='light'] {
+  --color-background: #f8fafc;
+  --color-background-secondary: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-elevated: #e2e8f0;
+
+  --color-primary: #0284c7;
+  --color-secondary: #7c3aed;
+  --color-highlight: #0891b2;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+
+  --color-text: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-text-disabled: #94a3b8;
+
+  --color-border-soft: rgba(15, 23, 42, 0.08);
+  --color-border-strong: rgba(15, 23, 42, 0.14);
+}
+
+/* Motion durations. Kept as plain CSS Variables (not a Tailwind @theme
+   namespace) so they can be consumed identically by CSS transitions and by
+   motion/react — never hardcoded per docs/04_DESIGN_SYSTEM.md. */
+:root {
+  --duration-fast: 150ms;
+  --duration-default: 250ms;
+  --duration-slow: 500ms;
+  --duration-max: 700ms;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Appearance transition (Decision 05): switching theme should feel like
+   changing the atmosphere of the same room — a 500ms color fade, never an
+   instant cut. Reduced-motion users get the change immediately instead. */
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      background-color var(--duration-slow) ease-in-out,
+      color var(--duration-slow) ease-in-out;
+  }
+}

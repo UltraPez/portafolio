@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      Anti-flash theme init (Decision 04 / Phase 2). Runs synchronously before
+      the first paint so the correct theme is already applied when React
+      mounts. Mirrors src/hooks/useTheme.js's initial-theme logic exactly;
+      it can't import that module here, so the storage key is duplicated on
+      purpose — keep both in sync if it ever changes.
+    -->
+    <script>
+      (function () {
+        var STORAGE_KEY = 'portfolio-appearance';
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem(STORAGE_KEY);
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            theme = 'light';
+          }
+        } catch (error) {
+          // Storage/matchMedia unavailable — fall back to the dark default.
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portafolio de Jhoan Alexander Guevara Adrada, Desarrollador de Software en Formación."
+    />
+    <title>Jhoan Alexander Guevara Adrada — Portafolio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
