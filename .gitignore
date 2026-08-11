@@ -1,16 +1,16 @@
-# Dependencies
+# Dependencias
 node_modules/
 
-# Build output
+# Resultado de la compilación
 dist/
 dist-ssr/
 
-# Environment
+# Variables de entorno
 .env
 .env.local
 .env.*.local
 
-# Editor
+# Configuración del editor
 .vscode/*
 !.vscode/extensions.json
 .idea/
@@ -19,9 +19,18 @@ dist-ssr/
 .DS_Store
 Thumbs.db
 
-# Claude Code local/personal config (not shared project config)
-.claude/settings.local.json
+# Herramientas del asistente de IA, no forman parte del proyecto
+.claude/
+.agents/
+skills-lock.json
 
-# Logs
+# Registros
 npm-debug.log*
 *.log
+
+# Salida de los previews de arte (scripts/render-*-preview.jsx)
+.preview/
+.tmp/
+
+.vercel
+.env*

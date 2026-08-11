@@ -1,7 +1,3 @@
-// See GithubIcon.jsx for why this is a standalone glyph instead of a Lucide
-// import: lucide-react v1.28.0 doesn't ship brand icons. Standard public
-// LinkedIn "in" mark, same 24x24 canvas and prop contract as every other
-// icon SocialButton renders.
 export function LinkedinIcon({ size = 24, className, ...props }) {
   return (
     <svg

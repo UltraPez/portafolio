@@ -5,9 +5,8 @@ const BASE =
 
 const VARIANTS = {
   default: 'bg-surface border-border-soft text-text-secondary',
-  primary: 'bg-primary/10 border-primary/30 text-primary',
-  success: 'bg-success/10 border-success/30 text-success',
-  warning: 'bg-warning/10 border-warning/30 text-warning',
+  primary: 'bg-primary/10 border-primary/30 text-text',
+  success: 'bg-success/10 border-success/30 text-text',
 };
 
 export function Badge({ variant = 'default', className, children, ...props }) {

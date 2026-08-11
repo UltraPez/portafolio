@@ -1,71 +1,34 @@
-import { Loader2 } from 'lucide-react';
-
 import { cn } from '../../utils/cn.js';
 
-// transition-property intentionally excludes color/background/border: those
-// are theme-token driven, and some engines fail to re-transition them when
-// the change comes from an ancestor's CSS variable (theme switch) rather
-// than a same-element state change — they'd get stuck showing the old
-// theme's color until an unrelated repaint. Only transform/shadow (the
-// hover effects doc 04 actually asks for) are animated; color changes snap.
-const BASE = 'inline-flex items-center justify-center gap-2 rounded-[var(--radius-medium)] font-body font-medium transition-[transform,box-shadow] duration-default ease-in-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)] disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed';
+// Enlace con aspecto de botón. Los únicos botones del portafolio que llevan a
+// algún sitio son los del panel de proyectos (repositorio y demo), así que
+// siempre es un <a>: no hay ninguna acción que ejecutar, solo destinos.
 
-const SIZES = {
-  sm: 'px-4 py-2 text-small',
-  md: 'px-6 py-3 text-body',
-  lg: 'px-8 py-4 text-body-lg',
-};
+const BASE =
+  'inline-flex items-center justify-center gap-2 rounded-[var(--radius-medium)] px-6 py-3 font-body text-body font-medium transition-[transform,box-shadow] duration-default ease-in-out hover:shadow-[var(--shadow-level-1)] hover:scale-[1.02] active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]';
 
 const VARIANTS = {
-  primary:
-    'bg-primary text-[var(--color-on-primary)] hover:shadow-[var(--shadow-level-1)] hover:scale-[1.02] active:scale-100',
+  primary: 'bg-primary text-[var(--color-on-primary)]',
   secondary:
     'bg-transparent border border-border-soft text-text hover:bg-background-secondary hover:border-border-strong',
-  ghost: 'bg-transparent text-text-secondary hover:bg-surface hover:text-text',
-  danger: 'bg-danger text-white hover:shadow-[var(--shadow-level-1)] hover:scale-[1.02] active:scale-100',
 };
 
-export function Button({
-  variant = 'primary',
-  size = 'md',
-  loading = false,
-  disabled = false,
-  href,
-  type = 'button',
-  className,
-  children,
-  ...props
-}) {
-  const classes = cn(BASE, SIZES[size], VARIANTS[variant], className);
-  const isDisabled = disabled || loading;
+export function Button({ variant = 'primary', href, className, children, ...props }) {
+  // Sin destino no hay botón. Un <a> sin href se pinta igual que uno bueno y
+  // al pulsarlo no pasa nada, que es peor que no mostrarlo.
+  if (!href) return null;
 
-  if (href) {
-    const isExternal = /^https?:\/\//.test(href);
-    return (
-      <a
-        href={href}
-        className={classes}
-        aria-disabled={isDisabled || undefined}
-        target={isExternal ? '_blank' : undefined}
-        rel={isExternal ? 'noopener noreferrer' : undefined}
-        {...props}
-      >
-        {loading && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
-        {children}
-      </a>
-    );
-  }
+  const isExternal = /^https?:\/\//.test(href);
 
   return (
-    <button
-      type={type}
-      className={classes}
-      disabled={isDisabled}
-      aria-busy={loading || undefined}
+    <a
+      href={href}
+      className={cn(BASE, VARIANTS[variant], className)}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noopener noreferrer' : undefined}
       {...props}
     >
-      {loading && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
       {children}
-    </button>
+    </a>
   );
 }

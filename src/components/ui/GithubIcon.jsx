@@ -1,8 +1,3 @@
-// lucide-react (installed v1.28.0) ships no brand icons — GitHub's mark was
-// removed from the library entirely. This is a standalone glyph, not a
-// second icon library: same 24x24 canvas as every Lucide icon, and it
-// accepts the same size/className/props contract SocialButton already calls
-// every icon with. Path is the standard public-domain octocat mark.
 export function GithubIcon({ size = 24, className, ...props }) {
   return (
     <svg

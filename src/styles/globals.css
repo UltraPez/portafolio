@@ -1,67 +1,36 @@
 @import 'tailwindcss';
 
-/*
- * Design System entry point (docs/04_DESIGN_SYSTEM.md).
- * Tailwind utilities are generated directly from these tokens, so a utility
- * class always resolves to a CSS Variable — never a hardcoded value.
- * Theme switching (Phase 2) works by overriding these same variable names
- * under `:root[data-theme="light"]` below; components never need to know
- * which theme is active.
- */
+/* Todos los colores del proyecto viven aquí, como variables.
+   Ningún componente sabe qué tema está activo: el conmutador solo cambia el
+   atributo data-theme del <html> y estas variables se reescriben. Por eso el
+   cambio día/noche es una fundida y no un intercambio de elementos. */
+
+/* Tokens de la interfaz. Tailwind genera sus utilidades a partir de este
+   bloque, así que `text-h3` o `bg-surface` siempre resuelven a una variable. */
 @theme {
-  /* Color — Dark Theme (default) */
   --color-background: #070b14;
   --color-background-secondary: #0f172a;
   --color-surface: #111827;
   --color-elevated: #1e293b;
 
   --color-primary: #38bdf8;
-  --color-secondary: #8b5cf6;
-  --color-highlight: #22d3ee;
   --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-danger: #ef4444;
 
   --color-text: #f8fafc;
   --color-text-secondary: #cbd5e1;
   --color-text-muted: #94a3b8;
-  --color-text-disabled: #64748b;
 
-  /* Fixed (never overridden per theme) — doc 04's "Primary Accent buttons
-     must always use dark text, never white" is a theme-independent rule, so
-     it can't use the flipping --color-text token. Reuses doc 04's own Light
-     Theme Primary Text hex verbatim rather than inventing a new color. */
   --color-on-primary: #0f172a;
 
   --color-border-soft: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.14);
 
-  /* Typography */
   --font-heading: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
-
-  --text-display: clamp(3rem, 6vw, 4rem);
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -0.02em;
-
-  --text-hero: clamp(2.75rem, 5vw, 3.5rem);
-  --text-hero--line-height: 1.2;
-  --text-hero--letter-spacing: -0.01em;
-
-  --text-h1: clamp(2.25rem, 4vw, 3rem);
-  --text-h1--line-height: 1.2;
-  --text-h1--letter-spacing: -0.01em;
-
-  --text-h2: clamp(1.75rem, 3vw, 2.25rem);
-  --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.01em;
 
   --text-h3: clamp(1.5rem, 2vw, 1.75rem);
   --text-h3--line-height: 1.2;
   --text-h3--letter-spacing: -0.01em;
-
-  --text-body-lg: 20px;
-  --text-body-lg--line-height: 1.6;
 
   --text-body: 18px;
   --text-body--line-height: 1.6;
@@ -73,64 +42,329 @@
   --text-caption--line-height: 1.5;
   --text-caption--letter-spacing: 0.01em;
 
-  /* Font weight, spacing and breakpoints intentionally not redefined here:
-     Tailwind's defaults (font-light..font-bold = 300..700, and the p-1/p-2/
-     p-3/p-4/p-6/p-8/p-12/p-16/p-24/p-32 scale = 4/8/12/16/24/32/48/64/96/128px)
-     already match docs/04_DESIGN_SYSTEM.md exactly. */
-
-  /* Radius */
-  --radius-small: 8px;
   --radius-medium: 16px;
   --radius-large: 24px;
   --radius-xl: 32px;
   --radius-pill: 999px;
 
-  /* Elevation */
   --shadow-level-1: 0 4px 12px rgba(0, 0, 0, 0.12);
-  --shadow-level-2: 0 12px 32px rgba(0, 0, 0, 0.18);
-  --shadow-level-3: 0 24px 64px rgba(0, 0, 0, 0.24);
-
-  /* Responsive breakpoints */
-  --breakpoint-mobile-sm: 360px;
-  --breakpoint-mobile: 480px;
-  --breakpoint-tablet: 768px;
-  --breakpoint-laptop: 1024px;
-  --breakpoint-desktop: 1280px;
 }
 
-/* Color — Light Theme override (Decision 04). Only colors change; every
-   other token above stays identical between themes. `:root[data-theme]`
-   keeps specificity higher than the bare `:root` colors declared in @theme. */
+/* Tema claro: solo cambian los colores; tipografía, radios y espaciados son
+   los mismos en los dos temas. */
 :root[data-theme='light'] {
   --color-background: #f8fafc;
   --color-background-secondary: #f1f5f9;
   --color-surface: #ffffff;
   --color-elevated: #e2e8f0;
 
-  --color-primary: #0284c7;
-  --color-secondary: #7c3aed;
-  --color-highlight: #0891b2;
+  --color-primary: #028bd1;
   --color-success: #059669;
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
 
   --color-text: #0f172a;
   --color-text-secondary: #334155;
   --color-text-muted: #64748b;
-  --color-text-disabled: #94a3b8;
 
   --color-border-soft: rgba(15, 23, 42, 0.08);
   --color-border-strong: rgba(15, 23, 42, 0.14);
 }
 
-/* Motion durations. Kept as plain CSS Variables (not a Tailwind @theme
-   namespace) so they can be consumed identically by CSS transitions and by
-   motion/react — never hardcoded per docs/04_DESIGN_SYSTEM.md. */
 :root {
-  --duration-fast: 150ms;
+  --accent-about: #f5a524;
+  --accent-philosophy: #f4622c;
+  --accent-skills: #22d3ee;
+  --accent-projects: #a855f7;
+  --accent-journey: #10b981;
+  --accent-future: #60a5fa;
+  --accent-contact: #fb7185;
+}
+
+:root[data-theme='light'] {
+  --accent-about: #92400e;
+  --accent-philosophy: #9a3412;
+  --accent-skills: #155e75;
+  --accent-projects: #6b21a8;
+  --accent-journey: #065f46;
+  --accent-future: #1e40af;
+  --accent-contact: #9f1239;
+}
+
+/* Duraciones. En variables y no escritas a mano, para que las transiciones
+   CSS y las de motion/react usen exactamente los mismos tiempos. */
+:root {
   --duration-default: 250ms;
   --duration-slow: 500ms;
-  --duration-max: 700ms;
+}
+
+/* Paleta de la escena. Aparte de la interfaz a propósito: un paisaje pintado
+   necesita cielo, follaje y terreno, que los tokens de UI no tienen.
+   Oscuro = noche, claro = pleno día. Las llamas no cambian: el fuego es cálido
+   a cualquier hora y es lo que sostiene la composición de noche. */
+:root {
+  --scene-sky-top: #060915;
+  --scene-sky-mid: #101a38;
+  --scene-sky-low: #24305c;
+  --scene-haze: #3a4a7d;
+  --scene-forest-far: #16203f;
+  --scene-forest-mid: #101830;
+  --scene-forest-near: #080d1c;
+  --scene-ground: #0d1426;
+  --scene-ground-lit: #2a2a44;
+  --scene-grass: #14392e;
+  --scene-grass-lit: #35785c;
+  --scene-bloom: #9fd4c4;
+  --scene-firefly: #d8ff9a;
+  --scene-firefly-opacity: 1;
+  --scene-smoke: #8fa0c4;
+  --scene-smoke-opacity: 0.5;
+  --scene-bird: #7d8bb5;
+  --scene-castle: #232f57;
+  --scene-castle-lit: #38477a;
+  --scene-window: #ffcf87;
+  --scene-star: #e9f0ff;
+  --scene-moon: #f4f7ff;
+  --scene-sun: #ffe066;
+  --scene-knight: #0b1020;
+  --scene-knight-lit: #56607f;
+  --scene-tent: #39406a;
+  --scene-tent-lit: #5b6699;
+  --scene-tent-shade: #12162a;
+  --scene-forge-glow: #ff7a1f;
+  --scene-raven: #1c2236;
+  --scene-raven-wing: #101524;
+  --scene-raven-tail: #151a2b;
+  --scene-raven-lit: #4a5578;
+  --scene-raven-beak: #8b7a52;
+  --scene-raven-eye: #ffd977;
+  --scene-scroll: #d8cba8;
+  --scene-scroll-lit: #f2e9cf;
+
+  /* La herrería. De noche la fragua es la única luz real, así que las paredes
+     están casi negras y lo que se ve, se ve porque el fuego llega hasta ahí. */
+  --forge-wall: #241d1d;
+  --forge-mortar: #171112;
+  --forge-dark: #120d0e;
+  --forge-beam: #3a2a1c;
+  --forge-beam-lit: #6b4d31;
+  --forge-floor: #2a2220;
+  --forge-floor-lit: #453734;
+  --forge-cinder: #100c0c;
+  --forge-hood: #2c2422;
+  --forge-hood-lit: #4d3f39;
+  --forge-trim: #3d322c;
+  --forge-trim-lit: #5c4c42;
+  --forge-daylight: #22304f;
+  --forge-yard-wall: #1b2740;
+  --forge-yard-grass: #16342c;
+  --forge-coal: #331409;
+  --forge-ember: #ff5a12;
+  --forge-flame-outer: #ff7a1f;
+  --forge-flame-mid: #ffab3c;
+  --forge-flame-core: #ffe9a8;
+  --forge-spark: #ffcf6a;
+  --forge-leather: #5a3d24;
+  --forge-leather-dark: #2f1e11;
+  --forge-iron: #6e737f;
+  --forge-iron-lit: #b8bfcc;
+  --forge-iron-dark: #3a3d46;
+  --forge-billet: #6e737f;
+  --forge-billet-hot: #ffb03c;
+  --forge-stump: #4a3421;
+  --forge-stump-lit: #74553a;
+  --forge-haft: #6b4a2b;
+  --forge-water: #2b4a52;
+  --forge-plate: rgba(58, 42, 28, 0.92);
+  --forge-plate-edge: #7a5a38;
+  --forge-plate-text: #f5e6c8;
+
+  /* El claro de las armas. El acero es lo más brillante del cuadro en los dos
+     temas: es el asunto del dibujo, y un arma tan oscura como el suelo donde
+     está clavada se queda sin silueta. */
+  --armoury-sky-mid: #17224a;
+  --armoury-wall: #1d2647;
+  --armoury-wall-lit: #34406f;
+  --armoury-wall-line: #0b1024;
+  --armoury-roof: #2a1f3c;
+  --armoury-window: #ffcf87;
+  --armoury-turf-far: #16342c;
+  --armoury-turf-near: #0d2320;
+  --armoury-grass: #17402f;
+  --armoury-grass-lit: #327a5c;
+  --armoury-soil: #241b18;
+  --armoury-soil-lit: #3d2c22;
+  --armoury-stone: #2c3350;
+  --armoury-stone-lit: #4c5679;
+  --armoury-shadow: #05070f;
+  --armoury-dust: #7d88a8;
+  --armoury-steel: #8c99b4;
+  --armoury-steel-lit: #dbe4f5;
+  --armoury-steel-dark: #4a5470;
+  --armoury-flash: #ffffff;
+  --armoury-brass: #c9973c;
+  --armoury-brass-lit: #f2cd7a;
+  --armoury-brass-dark: #7a5a1e;
+  --armoury-leather: #4a3323;
+  --armoury-leather-dark: #2a1c12;
+  --armoury-haft: #5b4128;
+  --armoury-haft-lit: #8a6841;
+  --armoury-keep: #131c38;
+  --armoury-keep-lit: #26325c;
+  --armoury-ivy: #1e5138;
+  --armoury-treeline: #101f38;
+  --armoury-gate: #10162c;
+  --armoury-gate-dark: #070b18;
+  --armoury-plate: rgba(12, 16, 30, 0.92);
+  --armoury-plate-text: #f0e6d2;
+
+  /* Sol, luna y estrellas están siempre dibujados; lo que cambia por tema es
+     su opacidad. Así SceneSky no necesita saber qué tema hay puesto y el paso
+     de día a noche es una fundida de verdad. */
+  --scene-star-opacity: 1;
+  --scene-moon-opacity: 1;
+  --scene-sun-opacity: 0;
+  --scene-cloud-opacity: 0;
+  --scene-fire-glow-strength: 1;
+  --scene-window-opacity: 1;
+  --scene-banner: #38477a;
+}
+
+:root[data-theme='light'] {
+  --scene-sky-top: #2b8fd6;
+  --scene-sky-mid: #79c5ee;
+  --scene-sky-low: #c8e9f8;
+  --scene-haze: #fff3cd;
+  --scene-forest-far: #8fc79a;
+  --scene-forest-mid: #57a06c;
+  --scene-forest-near: #2f6b45;
+  --scene-ground: #79b869;
+  --scene-ground-lit: #a9d883;
+  --scene-grass: #4e9e52;
+  --scene-grass-lit: #93d871;
+  --scene-bloom: #fff0a8;
+  --scene-firefly: #d8ff9a;
+  --scene-firefly-opacity: 0;
+  --scene-bird: #3c4a6e;
+  --scene-smoke: #f2f6ff;
+  --scene-smoke-opacity: 0.8;
+  --scene-castle: #adbbd4;
+  --scene-castle-lit: #e2ebf7;
+  --scene-window: #ffbe5c;
+  --scene-star: #ffffff;
+  --scene-moon: #fff6e8;
+  --scene-sun: #ffe066;
+  --scene-knight: #3a4767;
+  --scene-knight-lit: #9db0d2;
+  --scene-tent: #d9c9a8;
+  --scene-tent-lit: #f2e6c8;
+  --scene-tent-shade: #4a3f2c;
+  --scene-forge-glow: #ff8a2b;
+  --scene-raven: #262c40;
+  --scene-raven-wing: #171b2a;
+  --scene-raven-tail: #1d2233;
+  --scene-raven-lit: #5d688a;
+  --scene-raven-beak: #6b5a34;
+  --scene-raven-eye: #ffcf5c;
+  --scene-scroll: #f4ecd4;
+  --scene-scroll-lit: #fffaec;
+
+  --forge-wall: #9c8b7c;
+  --forge-mortar: #7a6b5e;
+  --forge-dark: #4d4038;
+  --forge-beam: #7a5535;
+  --forge-beam-lit: #ab7c50;
+  --forge-floor: #8a7261;
+  --forge-floor-lit: #a8907d;
+  --forge-cinder: #4a3c34;
+  --forge-hood: #82705f;
+  --forge-hood-lit: #b6a390;
+  --forge-trim: #b7a690;
+  --forge-trim-lit: #dcccb2;
+  --forge-daylight: #bfe3f5;
+  --forge-yard-wall: #b9a483;
+  --forge-yard-grass: #6faa5c;
+  --forge-coal: #4a2410;
+  --forge-ember: #ff5a12;
+  --forge-flame-outer: #ff7a1f;
+  --forge-flame-mid: #ffab3c;
+  --forge-flame-core: #fff3cd;
+  --forge-spark: #ffb43c;
+  --forge-leather: #8a5f38;
+  --forge-leather-dark: #513a20;
+  --forge-iron: #7d838f;
+  --forge-iron-lit: #d3d9e4;
+  --forge-iron-dark: #4a4d57;
+  --forge-billet: #7d838f;
+  --forge-billet-hot: #ff9c1f;
+  --forge-stump: #7a5836;
+  --forge-stump-lit: #a67f52;
+  --forge-haft: #96683c;
+  --forge-water: #4f7f8a;
+  --forge-plate: rgba(255, 250, 240, 0.92);
+  --forge-plate-edge: #a68a5e;
+  --forge-plate-text: #33281c;
+
+  --armoury-sky-mid: #8fd0f0;
+  --armoury-wall: #b9a483;
+  --armoury-wall-lit: #e6d7b6;
+  --armoury-wall-line: #8d7a5c;
+  --armoury-roof: #8c4632;
+  --armoury-window: #4a3a22;
+  --armoury-turf-far: #6faa5c;
+  --armoury-turf-near: #4a7f45;
+  --armoury-grass: #46873f;
+  --armoury-grass-lit: #8ac96a;
+  --armoury-soil: #6b4d33;
+  --armoury-soil-lit: #97724c;
+  --armoury-stone: #94918a;
+  --armoury-stone-lit: #cfcabd;
+  --armoury-shadow: #2c3a24;
+  --armoury-dust: #cdbc9c;
+  --armoury-steel: #97a3ba;
+  --armoury-steel-lit: #f2f6ff;
+  --armoury-steel-dark: #5b667f;
+  --armoury-flash: #ffffff;
+  --armoury-brass: #d9a63f;
+  --armoury-brass-lit: #ffe093;
+  --armoury-brass-dark: #8a651f;
+  --armoury-leather: #6b4a30;
+  --armoury-leather-dark: #3f2a1a;
+  --armoury-haft: #8a6136;
+  --armoury-haft-lit: #bd8f57;
+  --armoury-keep: #9c8f78;
+  --armoury-keep-lit: #cfc2a6;
+  --armoury-ivy: #3f7a3a;
+  --armoury-treeline: #5f9f63;
+  --armoury-gate: #4a3a28;
+  --armoury-gate-dark: #2a2018;
+  --armoury-plate: rgba(255, 250, 240, 0.94);
+  --armoury-plate-text: #2b2417;
+
+  --scene-star-opacity: 0;
+  --scene-moon-opacity: 0;
+  --scene-sun-opacity: 1;
+  --scene-cloud-opacity: 1;
+  --scene-fire-glow-strength: 0.35;
+  --scene-window-opacity: 0.3;
+  --scene-banner: #3f6fd8;
+}
+
+/* El fuego no cambia con el tema (ver arriba). */
+:root {
+  --scene-flame-core: #fff2b0;
+  --scene-flame-mid: #ffab3d;
+  --scene-flame-outer: #f4622c;
+  --scene-ember: #ffb457;
+}
+
+/* El cambio de tema es una transición, no un corte: cada color de la escena
+   se funde en los mismos 500 ms. Solo colores y opacidad, nunca geometría. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-tint {
+    transition:
+      fill var(--duration-slow) ease-in-out,
+      stroke var(--duration-slow) ease-in-out,
+      opacity var(--duration-slow) ease-in-out;
+  }
 }
 
 *,
@@ -161,9 +395,321 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Appearance transition (Decision 05): switching theme should feel like
-   changing the atmosphere of the same room — a 500ms color fade, never an
-   instant cut. Reduced-motion users get the change immediately instead. */
+/* Animación de la escena, en keyframes CSS y no en motion/react: son bucles
+   de ambiente (fuego, brasas, estrellas, vaivén) sin estado ni interacción,
+   corriendo en decenas de nodos a la vez — el compositor los lleva gratis.
+   Todo va dentro de `prefers-reduced-motion: no-preference`, así que quien
+   pida menos movimiento ve la misma escena, completa y quieta. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-flame {
+    transform-origin: 50% 100%;
+    animation: scene-flame-flicker 1.6s ease-in-out infinite;
+  }
+  .scene-flame--delayed {
+    animation-duration: 2.1s;
+    animation-delay: -0.7s;
+  }
+  .scene-flame--fast {
+    animation-duration: 1.15s;
+    animation-delay: -0.35s;
+  }
+  .scene-glow {
+    animation: scene-glow-pulse 3.4s ease-in-out infinite;
+  }
+  .scene-ember {
+    animation: scene-ember-rise 3.6s ease-out infinite;
+  }
+  .scene-star {
+    animation: scene-star-twinkle 4s ease-in-out infinite;
+  }
+  .scene-sway {
+    transform-origin: 50% 100%;
+    animation: scene-sway-drift 9s ease-in-out infinite;
+  }
+  .scene-breathe {
+    transform-origin: 50% 100%;
+    animation: scene-breathe-cycle 5s ease-in-out infinite;
+  }
+  .scene-hotspot-ring {
+    animation: scene-hotspot-pulse 2.4s ease-out infinite;
+  }
+  .scene-blade {
+    transform-origin: 50% 100%;
+    animation: scene-blade-bend 4.5s ease-in-out infinite;
+  }
+  .scene-sun-rays {
+    animation: scene-sun-spin 90s linear infinite;
+  }
+  .scene-cloud {
+    animation: scene-cloud-drift 70s linear infinite;
+  }
+  .scene-panel-shimmer {
+    animation: scene-panel-sweep 4.5s ease-in-out infinite;
+  }
+  .scene-firefly {
+    animation:
+      scene-firefly-path 14s ease-in-out infinite,
+      scene-firefly-pulse 2.6s ease-in-out infinite;
+  }
+  .scene-smoke {
+    transform-origin: 50% 100%;
+    animation: scene-smoke-rise 9s ease-out infinite;
+  }
+  .scene-bird {
+    animation: scene-bird-cross 26s linear infinite;
+  }
+  .scene-bird-wing {
+    transform-origin: 50% 50%;
+    animation: scene-bird-flap 0.9s ease-in-out infinite;
+  }
+  .scene-knight-step {
+    animation: scene-knight-bob 0.42s ease-in-out infinite;
+  }
+}
+
+@keyframes scene-knight-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-9px) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+@keyframes scene-smoke-rise {
+  0% {
+    transform: translate(0, 0) scale(0.4);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  60% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate(var(--smoke-drift, 60px), -300px) scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes scene-bird-cross {
+  0% {
+    transform: translate(-140px, 0);
+  }
+  100% {
+    transform: translate(1760px, -60px);
+  }
+}
+
+@keyframes scene-bird-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.25);
+  }
+}
+
+@keyframes scene-firefly-path {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(46px, -34px);
+  }
+  50% {
+    transform: translate(88px, 12px);
+  }
+  75% {
+    transform: translate(30px, 40px);
+  }
+}
+
+@keyframes scene-firefly-pulse {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-blade-bend {
+  0%,
+  100% {
+    transform: rotate(-4deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(4deg) scaleY(0.97);
+  }
+}
+
+@keyframes scene-sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scene-cloud-drift {
+  0%,
+  100% {
+    transform: translateX(-46px);
+  }
+  50% {
+    transform: translateX(46px);
+  }
+}
+
+@keyframes scene-panel-sweep {
+  0%,
+  100% {
+    transform: translateX(-120%);
+  }
+  55%,
+  60% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes scene-flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) translateX(0);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scaleY(1.14) scaleX(0.93) translateX(-1.5px);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleY(0.92) scaleX(1.07) translateX(1.5px);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scaleY(1.08) scaleX(0.96) translateX(0.8px);
+    opacity: 1;
+  }
+}
+
+@keyframes scene-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes scene-ember-rise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate(var(--ember-drift, 12px), -190px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes scene-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes scene-sway-drift {
+  0%,
+  100% {
+    transform: rotate(-0.5deg);
+  }
+  50% {
+    transform: rotate(0.5deg);
+  }
+}
+
+@keyframes scene-breathe-cycle {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.018);
+  }
+}
+
+@keyframes scene-hotspot-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+/* Barra del panel. La del sistema es demasiado pesada sobre un panel
+   translúcido; `scrollbar-gutter: stable` reserva su ancho haya o no scroll,
+   para que cambiar de sección no desplace el texto. */
+.scene-panel-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+  scrollbar-gutter: stable;
+}
+.scene-panel-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.scene-panel-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scene-panel-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+.scene-panel-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-muted);
+}
+
+/* Anillo de foco de los puntos de interés. Están dentro del SVG, y las
+   utilidades de Tailwind apuntan a cajas HTML: hay que declararlo aquí para
+   que quien navegue con teclado vea lo mismo que en el resto de la página. */
+.scene-hotspot:focus {
+  outline: none;
+}
+.scene-hotspot:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+  border-radius: var(--radius-pill);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   body {
     transition:

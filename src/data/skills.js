@@ -10,19 +10,19 @@ export const skillCategories = [
 ];
 
 export const exploring = {
+  title: 'Explorando',
   intro: 'Actualmente estoy explorando conocimientos en:',
-  technologies: ['Cloud Computing', 'DevOps', 'Software Testing'],
+  technologies: ['Computación en la nube', 'DevOps', 'Pruebas de software'],
   note: 'Estas áreas representan el siguiente paso en mi formación profesional.',
 };
 
 export const currentlyLearning = {
+  title: 'Sigo aprendiendo',
   intro: 'Actualmente continúo fortaleciendo conocimientos en:',
   technologies: [
-    'React',
-    'Angular',
-    'Spring Boot',
-    'Jakarta EE',
     'Java Web',
+    'Jakarta EE',
+    'Spring Boot',
     'Arquitectura de Software',
     'Inteligencia Artificial aplicada al desarrollo de software',
     'Prompt Engineering',
@@ -31,6 +31,7 @@ export const currentlyLearning = {
 };
 
 export const artificialIntelligence = {
+  title: 'Inteligencia artificial',
   summary:
     'Actualmente estudio el uso profesional de herramientas de Inteligencia Artificial aplicadas al desarrollo de software.',
   goalsIntro: 'Mi objetivo es utilizarlas para mejorar:',
@@ -41,5 +42,6 @@ export const artificialIntelligence = {
     'El análisis de problemas',
     'La toma de decisiones técnicas',
   ],
-  principle: 'La Inteligencia Artificial debe complementar el criterio del desarrollador, nunca reemplazarlo.',
+  principle:
+    'La Inteligencia Artificial debe complementar el criterio del desarrollador, nunca reemplazarlo.',
 };

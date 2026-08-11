@@ -4,7 +4,9 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist'] },
+  // Nada generado: `dist` y `.tmp` son salida del empaquetador y `.preview`
+  // son los SVG de los previews.
+  { ignores: ['dist', 'dist-ssr', '.tmp', '.preview'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
@@ -25,6 +27,18 @@ export default [
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+    },
+  },
+  {
+    // Los scripts de previews corren en Node, no en el navegador: necesitan
+    // `process` y no les aplican las reglas de Fast Refresh, porque nunca
+    // entran en el paquete de la aplicación.
+    files: ['scripts/**/*.{js,jsx}'],
+    languageOptions: {
+      globals: globals.node,
+    },
+    rules: {
+      'react-refresh/only-export-components': 'off',
     },
   },
 ];
